@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The interval is empty at n = 0 and has its usual meaning at every positive size. At the recurrence boundary n = 6, all accessed sizes are at least two.",
+      "clause": "permutation-domain",
+      "conclusion": "The admitted words encode the bijections from [n] to [n] uniquely by listing their images in position order.",
+      "definitions": "List.range' 1 n gives exactly the ordered entries 1 through n. List.Perm describes precisely the rearrangements of that list.",
+      "dependencies": "The membership predicate relies on the Mathlib semantics of List.range' and List.Perm and the paper's one-line convention on printed page 1.",
+      "hypotheses": "The permutation test supplies the length, the one-based value bounds, and the absence of repetitions used to interpret both the original word and its square.",
+      "nonvacuity": "The increasing word 1 through n is a permutation at each size, including n = 6, and serves as an explicit member when the avoidance conditions are imposed.",
+      "quantifiers": "For each natural size n, membership is tested on all lists of natural numbers and restricts each to a permutation of the same n-element interval.",
+      "scope_and_credit": "The domain is the symmetric group on [n] used by Archer and Bourne in Section 1 and inherited by the Section 5 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A word shorter than the pattern cannot contain a mapped sublist of that length. The three patterns have lengths three, five, and three.",
+      "clause": "classical-pattern-definition",
+      "conclusion": "Negating containment excludes every subsequence with the required relative order, which is precisely classical pattern avoidance in the source.",
+      "definitions": "The rank map is strictly increasing on the relevant ranks by chaining the adjacent inequalities. The mapped pattern is a sublist in the original position order.",
+      "dependencies": "This correspondence uses the transitivity of the natural order and List.Sublist, which preserves position order and permits gaps between selected positions.",
+      "hypotheses": "Each of the three concrete patterns uses every rank from one through its length. An occurrence supplies a sorted rank map and the selected subsequence supplies all its values.",
+      "nonvacuity": "For example, the word 312 contains the pattern 312 with the identity rank map. An increasing word has no occurrence of any of the three patterns used here.",
+      "quantifiers": "Containment existentially chooses the rank-to-value function and imposes the adjacent order and membership conditions universally over the indicated rank ranges.",
+      "scope_and_credit": "The definition is classical permutation-pattern avoidance from Section 1, printed page 1. The later sections use a separate definition for composition patterns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At sizes below five the 54321 condition holds automatically because a five-entry sublist cannot occur. This also applies to sizes two through four used by the recurrence.",
+      "clause": "first-iterate-avoidances",
+      "conclusion": "A permutation passes this part of the membership test exactly when it avoids both classical patterns 312 and 54321.",
+      "definitions": "The literal rank lists [3, 1, 2] and [5, 4, 3, 2, 1] represent 312 and the decreasing pattern 54321 in one-line notation.",
+      "dependencies": "The two conditions use archerBourneContains on the unsquared word and follow the set-of-patterns convention for a chain in Section 1, printed page 2.",
+      "hypotheses": "Both restrictions are applied to the original word inside the same set predicate, along with its permutation condition and the condition on its square.",
+      "nonvacuity": "Increasing permutations satisfy both restrictions. The decreasing word 54321 witnesses that the length-five avoidance can constrain the class when size permits.",
+      "quantifiers": "The two negations apply conjunctively to each candidate permutation at each size and separately rule out all witnesses for their respective patterns.",
+      "scope_and_credit": "These are the original-permutation patterns in the first slot of the Section 5 chain. Section 4 uses the distinct decreasing pattern 4321.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The indices range from zero through n minus one for a nonempty word. The empty word maps to the empty word and needs no lookup.",
+      "clause": "square-as-composition",
+      "conclusion": "The output is the one-line word with entry π(π(i)) at position i, giving exactly self-composition as in the paper's example at Section 3, printed page 6.",
+      "definitions": "The map sends the entry π(i) to the entry at one-based position π(i). The Lean index subtracts one for the zero-based list lookup.",
+      "dependencies": "The definition uses List.map and List.getD. The range and length facts come from the separate List.Perm condition in archerBourneAvoiders.",
+      "hypotheses": "Permutation membership guarantees 1 ≤ π(i) ≤ n and word length n, so the lookup uses an existing index on every term evaluated under the count.",
+      "nonvacuity": "For the admissible first-iterate word 231, the lookups give 312, illustrating that the second iterate is computed as a function on [n].",
+      "quantifiers": "For each admissible word and each position i from 1 through n, mapping the value at position i constructs the corresponding position of the squared word.",
+      "scope_and_credit": "The square is the second iterate from the Section 1 chain convention. Section 5 separately discusses cubes, higher powers, and longer chains.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For sizes below three the square has too few entries for 132. At size three and above the condition tests all increasing triples of positions.",
+      "clause": "second-iterate-avoidance",
+      "conclusion": "The second slot of the chain is fulfilled exactly when the permutation's square avoids 132 in the classical sense.",
+      "definitions": "The rank list [1, 3, 2] gives the order smallest, largest, middle. Its argument is the one-line image list of the square.",
+      "dependencies": "The clause depends on both archerBourneContains and archerBourneSquare and instantiates the paper's chain convention with second-slot pattern 132.",
+      "hypotheses": "This condition is conjoined with both original-pattern restrictions on the same permutation. It uses the in-range lookup justified by permutation membership.",
+      "nonvacuity": "The increasing permutation squares to itself and satisfies the condition. The original word 132 squares to 123, illustrating the role of the iterate slot.",
+      "quantifiers": "Each candidate permutation must have a square for which no three-entry subsequence realizes the required relative order.",
+      "scope_and_credit": "Archer and Bourne use 132 in the square slot of this specific Section 5 conjecture. Other square patterns belong to their separate enumeration questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count is available below six as used by the right-hand side. The conjecture prescribes no separate initial values and the earliest count accessed is a_2.",
+      "clause": "counting-sequence",
+      "conclusion": "There is one list per admissible permutation, giving exactly the paper's a_n(312, 54321 : 132).",
+      "definitions": "Set.ncard is the natural cardinality of the set of one-line words passing the interval-permutation and three pattern tests.",
+      "dependencies": "The count uses Mathlib Set.ncard on the set described by archerBourneAvoiders. Finiteness follows from the finite list of available values and fixed length.",
+      "hypotheses": "For each n the set lies in the finite collection of all rearrangements of [n], so the natural cardinality represents its ordinary finite size.",
+      "nonvacuity": "The identity permutation meets all three pattern restrictions and witnesses a nonempty counted set for every relevant size.",
+      "quantifiers": "The count is defined for each natural size n. Each term of the conjectured recurrence uses this same function at its designated size.",
+      "scope_and_credit": "This is the sequence introduced by Archer and Bourne at the second paragraph of Section 5, printed page 14, with the same specific chain at each size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size six satisfies the guard and uses sizes five through two. Smaller sizes carry no recurrence obligation and natural subtraction agrees with integer subtraction on the guarded range.",
+      "clause": "universal-bound",
+      "conclusion": "The implication expresses the same universal range for the proposed equality, including every size where the paper asks it to hold.",
+      "definitions": "The source index is the permutation size. Lean represents size by a natural number and uses the inclusive less-than-or-equal guard 6 ≤ n.",
+      "dependencies": "The upper terms and the correction use natural subtraction. The lower bound makes each subtracted offset smaller than n and preserves its integer meaning.",
+      "hypotheses": "The only extra hypothesis on the recurrence index is the source's inclusive bound. All three pattern conditions belong to the counting definition.",
+      "nonvacuity": "The guard has explicit instances such as n = 6 and n = 11. The recurrence is a substantive equality on those sizes of the counting sequence.",
+      "quantifiers": "For every natural n, the equality is required when six is at most n. These natural indices represent exactly the integers n at least six in the manuscript.",
+      "scope_and_credit": "The inclusive n ≥ 6 scope is from the sentence immediately following the displayed equality in Section 5, printed page 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 6 the earlier sizes are 5, 4, 3, and 2 and the correction is 5. There is no need for an out-of-domain count.",
+      "clause": "recurrence-equality",
+      "conclusion": "The left side equals the sum of the four previous counts plus n minus one. The manuscript's final full stop is the sentence punctuation.",
+      "definitions": "The four subscripts correspond in order to n minus one, two, three, and four in archerBourneCount, with the additional unindexed integer correction n minus one.",
+      "dependencies": "The equality uses only the fixed counting class with natural addition and the guarded differences, independent of the available upstream proof.",
+      "hypotheses": "All size-dependent subtractions are interpreted within n ≥ 6, where their values coincide with the indicated differences of integers.",
+      "nonvacuity": "At n = 11 the same equality would require an additive correction of 10. The separately credited fixed theorem refutes the equality at that size.",
+      "quantifiers": "For every n satisfying the preceding guard, the equality relates the count at size n to four earlier counts and one size-dependent term.",
+      "scope_and_credit": "The positive equality is the original Section 5 conjecture by Archer and Bourne. TrureTuring's later theorem establishes the negation of this universal claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "685a8c2c763534018209cefc51ad55fce5009fa8b283d4b1929b45582433ba73",
+  "repository": "lean4human/L4H-20261210-021123-F495-ArcherBourneSquareTetranacciRecurrence",
+  "reviewer_operation": "site-review-SVOuxxgaRwaozOwAR-gyAfZ6DO4fAnXEa0gkZ3rhIqg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript includes the whole conjecture in Section 5 of arXiv:2505.05218v3. Its assignment of the counted class, both initial avoidance conditions, the avoidance on the square, the inclusive lower bound and the equality including all four lagged terms and the linear correction are each anchored below. The Section 1 definitions determine the sense of containment and the placement of each pattern. The other enumeration problems in Section 5 do not add conditions or conclusions to this recurrence.",
+  "source_digest": "07f6ed79dd3ce10d11b954e72b5a1556d1e76698d92c896eec1658ce42af3c98",
+  "target_id": "proposition"
+}

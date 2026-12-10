@@ -24,6 +24,30 @@
           "value": "该猜想检验这组同时施加于排列及其平方的模式回避条件，是否导出带线性修正项的四项计数递推。"
         }
       },
+      "review": {
+        "boundary_cases": "The guard includes size six and uses only the earlier sizes five through two there. At smaller sizes the count is still defined by the same pattern predicates.",
+        "correspondence": {
+          "conclusion": "The positive target asserts that the count at n equals the sum of the counts at n minus one through n minus four plus n minus one.",
+          "correspondence": "The permutation test and rank-preserving sublist predicate express the source class. Mapping each entry to the image at that position computes the square, and Set.ncard counts this finite set.",
+          "definitions": "The paper's Section 1 defines the permutation domain, one-line notation and classical containment by relative order, and places the third avoidance condition on the square.",
+          "hypotheses": "For every natural n at least six, enumerate permutations of 1 through n satisfying 312 and 54321 avoidance on the original word and 132 avoidance on its square.",
+          "reviewer": "site-review-SVOuxxgaRwaozOwAR-gyAfZ6DO4fAnXEa0gkZ3rhIqg",
+          "scope": "The numbered topic fixes the recurrence in the second paragraph of Section 5. The same section also poses separate questions about other chains, higher powers, and exact enumeration.",
+          "source_statement": "Section 5, printed page 14, gives the four-term recurrence for a_n(312, 54321 : 132), with a correction of n minus one and an inclusive lower bound of six."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib.Data.List.GetD and Mathlib.Data.Set.Card. The fixed upstream result is a separate proof citation for the negation.",
+        "domains": "The integer sizes in the paper's guarded range are exactly Lean's natural sizes at least six. Words representing permutations contain each value from one through their size exactly once.",
+        "evidence": {
+          "audit_sha256": "519dd19830177e7eb22de90ca6e98f7456a78ea894d1fd4975882f5ffac019b7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "685a8c2c763534018209cefc51ad55fce5009fa8b283d4b1929b45582433ba73"
+        },
+        "nonvacuity": "The identity permutation and its square are increasing, so both the bound and the membership predicate have instances at every relevant size.",
+        "preparer": "site-publication-d94db746a2d6ec19dde93aabbad7e741bc51a296",
+        "reviewer": "site-review-SVOuxxgaRwaozOwAR-gyAfZ6DO4fAnXEa0gkZ3rhIqg",
+        "source_sha256": "07f6ed79dd3ce10d11b954e72b5a1556d1e76698d92c896eec1658ce42af3c98",
+        "target_digest": "cf60ab05e297a915e2d3c9fd173e5ea0d42b7db776237181bbb1c25e32080905"
+      },
       "source": {
         "authors": [
           "Kassie Archer",
@@ -35,7 +59,7 @@
         "revision": "d94db746a2d6ec19dde93aabbad7e741bc51a296",
         "sha256": "07f6ed79dd3ce10d11b954e72b5a1556d1e76698d92c896eec1658ce42af3c98"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cf60ab05e297a915e2d3c9fd173e5ea0d42b7db776237181bbb1c25e32080905"
     }
   }

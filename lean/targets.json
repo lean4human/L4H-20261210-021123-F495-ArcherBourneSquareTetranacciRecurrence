@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-021123-F495-ArcherBourneSquareTetranacciRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a_n$ count permutations $\\pi$ of $[n]=\\{1,\\ldots,n\\}$ that avoid both $312$ and $54321$ and whose square $\\pi^2=\\pi\\circ\\pi$ avoids $132$. Does the following recurrence hold for every integer $n\\ge 6$?\n$$a_n=a_{n-1}+a_{n-2}+a_{n-3}+a_{n-4}+n-1.$$",
+          "title": "Archer–Bourne’s Tetranacci-type recurrence conjecture for (312, 54321 : 132)",
+          "value": "The recurrence tests whether these simultaneous pattern restrictions produce a four-term enumeration rule with a linear correction."
+        },
+        "zh": {
+          "statement": "设 $a_n$ 为 $[n]=\\{1,\\ldots,n\\}$ 上同时回避 $312$ 和 $54321$，且平方 $\\pi^2=\\pi\\circ\\pi$ 回避 $132$ 的排列 $\\pi$ 的个数。下列递推式是否对每个整数 $n\\ge 6$ 都成立？\n$$a_n=a_{n-1}+a_{n-2}+a_{n-3}+a_{n-4}+n-1.$$",
+          "title": "Archer–Bourne 的 (312, 54321 : 132) 链回避四阶斐波那契型递推猜想",
+          "value": "该猜想检验这组同时施加于排列及其平方的模式回避条件，是否导出带线性修正项的四项计数递推。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kassie Archer",
+          "Noel Bourne"
+        ],
+        "locator": "Section 5, “Further directions and open questions,” p. 14, second paragraph, the conjecture beginning “For example, we conjecture that if we take”. The chain and classical pattern avoidance are defined in Section 1, pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "Archer and Bourne proposed the recurrence. The TrureTuring project refuted it at n = 11 in PermutationSquareRefutation.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "d94db746a2d6ec19dde93aabbad7e741bc51a296",
+        "sha256": "07f6ed79dd3ce10d11b954e72b5a1556d1e76698d92c896eec1658ce42af3c98"
+      },
+      "state": "preparing",
+      "target_digest": "cf60ab05e297a915e2d3c9fd173e5ea0d42b7db776237181bbb1c25e32080905"
+    }
+  }
 }
